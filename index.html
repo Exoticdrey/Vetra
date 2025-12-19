@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetra — Building Exceptional Brands</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #0f0f0f;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2d2d2d;
+            --warm-gray: #6b6b6b;
+            --light-gray: #d4d4d4;
+            --off-white: #fafaf9;
+            --cream: #f7f4f0;
+            --gold: #d4a574;
+            --gold-dark: #b8935f;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--off-white);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 250, 249, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(250, 250, 249, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--charcoal);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo:hover {
+            opacity: 0.7;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--warm-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--charcoal);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: var(--charcoal);
+        }
+
+        .contact-btn {
+            background: var(--charcoal);
+            color: var(--off-white);
+            padding: 0.75rem 1.75rem;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .contact-btn:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+            transform: translateY(-2px);
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(212, 165, 116, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(212, 165, 116, 0.06) 0%, transparent 40%),
+                var(--off-white);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.5; }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--medium-gray) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--warm-gray);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1.1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary {
+            background: var(--charcoal);
+            color: var(--off-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--charcoal);
+            color: var(--off-white);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--charcoal);
+            color: var(--off-white);
+            padding: 5rem 3rem;
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: rgba(250, 250, 249, 0.7);
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-section {
+            padding: 8rem 3rem;
+            background: var(--cream);
+        }
+
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--warm-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .brand-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .brand-card {
+            background: white;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .brand-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+            border-color: var(--gold);
+        }
+
+        .brand-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .brand-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2rem;
+            transition: transform 0.5s ease;
+        }
+
+        .brand-card:hover .brand-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .brand-card h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .brand-card p {
+            color: var(--warm-gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .brand-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .brand-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .brand-link {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .brand-link:hover {
+            gap: 1rem;
+        }
+
+        .brand-link::after {
+            content: '→';
+            font-size: 1.2rem;
+        }
+
+        /* About Page */
+        .about-hero {
+            padding: 12rem 3rem 6rem;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--medium-gray) 100%);
+            color: var(--off-white);
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+        }
+
+        .about-hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: rgba(250, 250, 249, 0.85);
+            line-height: 1.8;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 3rem;
+        }
+
+        .about-section {
+            margin-bottom: 6rem;
+        }
+
+        .about-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+        }
+
+        .about-section p {
+            font-size: 1.15rem;
+            color: var(--warm-gray);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .principle-card {
+            background: white;
+            padding: 3rem;
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .principle-card:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .principle-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .principle-card p {
+            color: var(--warm-gray);
+            font-size: 1rem;
+        }
+
+        /* Contact Page */
+        .contact-hero {
+            padding: 12rem 3rem 6rem;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 6rem;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info p {
+            color: var(--warm-gray);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .contact-item label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .contact-item a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--gold);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            background: var(--off-white);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--charcoal);
+            color: var(--off-white);
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--off-white);
+            padding: 5rem 3rem 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            color: rgba(250, 250, 249, 0.6);
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(250, 250, 249, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--off-white);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(250, 250, 249, 0.1);
+            text-align: center;
+            color: rgba(250, 250, 249, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 4rem; }
+            .brand-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .principles-grid { grid-template-columns: 1fr; }
+            .contact-content { grid-template-columns: 1fr; gap: 3rem; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 3rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .hero-cta { flex-direction: column; }
+            .section-header h2 { font-size: 2.5rem; }
+            .about-hero h1 { font-size: 3rem; }
+            .stats-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">Vetra</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
+                <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><button class="contact-btn" onclick="showPage('contact')">Contact</button></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Building Exceptional<br>Brands That Last</h1>
+                <p class="hero-subtitle">Vetra is a parent company that acquires, scales, and supports high-performing brands across technology, beauty, and lifestyle sectors.</p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="showPage('portfolio')">View Portfolio</button>
+                    <button class="btn-secondary" onclick="showPage('about')">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>12+</h3>
+                    <p>Active Brands</p>
+                </div>
+                <div class="stat-item">
+                    <h3>$2.4B</h3>
+                    <p>Portfolio Value</p>
+                </div>
+                <div class="stat-item">
+                    <h3>15</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Global</h3>
+                    <p>Market Presence</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section">
+            <div class="section-header">
+                <h2>Featured Brands</h2>
+                <p>Each company in our portfolio maintains its distinct identity while benefiting from our strategic support and resources.</p>
+            </div>
+            <div class="brand-grid">
+                <div class="brand-card" onclick="window.open('https://halosystems.example.com', '_blank')">
+                    <div class="brand-icon">H</div>
+                    <h3>Halo Systems</h3>
+                    <p>Enterprise-grade cloud infrastructure and DevOps solutions trusted by Fortune 500 companies worldwide.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Technology</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://halosystems.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+
+                <div class="brand-card" onclick="window.open('https://noraandco.example.com', '_blank')">
+                    <div class="brand-icon">N</div>
+                    <h3>Nora & Co.</h3>
+                    <p>Clean beauty and wellness brand with transparent ingredients and science-backed formulations for modern skincare.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Beauty</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://noraandco.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+
+                <div class="brand-card" onclick="window.open('https://formaliving.example.com', '_blank')">
+                    <div class="brand-icon">F</div>
+                    <h3>Forma Living</h3>
+                    <p>Minimalist furniture and home goods designed for longevity. Sustainable materials, timeless aesthetic.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Lifestyle</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://formaliving.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+
+                <div class="brand-card" onclick="window.open('https://apexanalytics.example.com', '_blank')">
+                    <div class="brand-icon">A</div>
+                    <h3>Apex Analytics</h3>
+                    <p>Business intelligence platform that transforms complex data into actionable insights for enterprise decision-makers.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Technology</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://apexanalytics.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio" class="page">
+        <section class="about-hero">
+            <h1>Our Portfolio</h1>
+            <p>We invest in companies with strong fundamentals, clear vision, and exceptional teams. Each brand operates independently while benefiting from our infrastructure and strategic guidance.</p>
+        </section>
+
+        <section class="portfolio-section" style="background: var(--off-white);">
+            <div class="brand-grid">
+                <div class="brand-card" onclick="window.open('https://halosystems.example.com', '_blank')">
+                    <div class="brand-icon">H</div>
+                    <h3>Halo Systems</h3>
+                    <p>Enterprise-grade cloud infrastructure and DevOps solutions trusted by Fortune 500 companies worldwide.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Technology</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://halosystems.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+
+                <div class="brand-card" onclick="window.open('https://noraandco.example.com', '_blank')">
+                    <div class="brand-icon">N</div>
+                    <h3>Nora & Co.</h3>
+                    <p>Clean beauty and wellness brand with transparent ingredients and science-backed formulations for modern skincare.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Beauty</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://noraandco.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+
+                <div class="brand-card" onclick="window.open('https://formaliving.example.com', '_blank')">
+                    <div class="brand-icon">F</div>
+                    <h3>Forma Living</h3>
+                    <p>Minimalist furniture and home goods designed for longevity. Sustainable materials, timeless aesthetic.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Lifestyle</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://noraandco.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+
+                <div class="brand-card" onclick="window.open('https://apexanalytics.example.com', '_blank')">
+                    <div class="brand-icon">A</div>
+                    <h3>Apex Analytics</h3>
+                    <p>Business intelligence platform that transforms complex data into actionable insights for enterprise decision-makers.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Technology</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://apexanalytics.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+
+                <div class="brand-card" onclick="window.open('https://vaultfinance.example.com', '_blank')">
+                    <div class="brand-icon">V</div>
+                    <h3>Vault Finance</h3>
+                    <p>Modern financial planning and wealth management platform built for the next generation of investors.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">Fintech</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://vaultfinance.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+
+                <div class="brand-card" onclick="window.open('https://terraverde.example.com', '_blank')">
+                    <div class="brand-icon">T</div>
+                    <h3>Terra Verde</h3>
+                    <p>Sustainable agriculture technology helping farmers optimize yields while reducing environmental impact.</p>
+                    <div class="brand-meta">
+                        <span class="brand-category">AgTech</span>
+                        <a href="#" class="brand-link" onclick="event.stopPropagation(); window.open('https://terraverde.example.com', '_blank')">Visit Site</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section class="about-hero">
+            <h1>About Vetra</h1>
+            <p>We are a parent company that exists to build, acquire, and scale exceptional brands. Our approach combines patient capital with operational expertise to create enduring value.</p>
+        </section>
+
+        <div class="about-content">
+            <div class="about-section">
+                <h2>Our Story</h2>
+                <p>Vetra was created to be a quiet structure behind meaningful work. It began with the idea that great brands do not need noise to be powerful, they need clarity, intention, and room to grow. Vetra exists as a parent company to hold ideas, shape them carefully, and allow them to evolve without losing their identity..</p>
+                <p>Rather than focusing on a single industry, Vetra was built to move across spaces. Technology, beauty, lifestyle, and consumer experiences all live comfortably under one roof when they are guided by the same principles. Vetra provides that consistency, offering strategy, structure, and long-term thinking so each brand can focus on doing its best work.</p>
+                <p>At its core, Vetra believes in building things that last. The company operates with restraint, patience, and a deep respect for craft. Growth is intentional, partnerships are considered, and every brand under Vetra is given the space to develop with purpose.</p>
+            </div>
+
+            <div class="about-section">
+                <h2>What We Do</h2>
+                <p>We acquire and incubate businesses with strong fundamentals, clear market position, and exceptional leadership teams. Our role is to provide the infrastructure and support that enables growth while preserving each brand's unique identity and culture.</p>
+                <p>This means offering access to capital, operational expertise, shared services, and strategic guidance—but only when needed. We believe in empowering teams, not micromanaging them.</p>
+            </div>
+
+            <div class="about-section">
+                <h2>Our Principles</h2>
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <h3>Clarity Over Complexity</h3>
+                        <p>We value transparency, direct communication, and simple structures. The best solutions are often the most straightforward. Complexity is usually a mask for confusion.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>Patience Over Pressure</h3>
+                        <p>We measure success in years and decades, not quarters. The best outcomes emerge from sustained focus, disciplined execution, and the courage to play the long game.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>Restraint Over Ego</h3>
+                        <p>Our brands speak for themselves. We stay quiet and let the work lead. Recognition follows substance, not the other way around. We exist in the background.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>Substance Over Style</h3>
+                        <p>We care about fundamentals: revenue, margin, retention, culture. Not vanity metrics or hype. Sustainable businesses are built on solid economics and happy customers.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>Partnership Over Control</h3>
+                        <p>We acquire businesses, not just assets. That means respecting founders, empowering teams, and preserving the culture that made each company successful in the first place.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>Impact Over Scale</h3>
+                        <p>Growth for its own sake is meaningless. We seek companies that create genuine value for their customers, employees, and communities. Scale is a byproduct, not a goal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section">
+                <h2>Our Approach</h2>
+                <p>When we acquire or invest in a company, we take a structured but flexible approach. First, we work with leadership to understand the business deeply: its strengths, challenges, opportunities, and culture. Then we identify where Vetra can add the most value—whether that's capital, talent, operations, technology, or strategic guidance.</p>
+                <p>Every engagement is different. Some brands need hands-on operational support. Others simply need capital and strategic clarity. We adapt to what each business requires, always with the goal of enabling the team to build something exceptional.</p>
+                <p>We do not impose corporate bureaucracy. We do not force rebrands or restructures. We do not extract value at the expense of the business. We build for the long term.</p>
+            </div>
+
+            <div class="about-section">
+                <h2>Leadership</h2>
+                <p>Vetra is led with a hands-on, thoughtful approach. Leadership at Vetra is centered on vision, structure, and accountability rather than control. The role of leadership is to create alignment across brands, set clear direction, and ensure that each venture has the support it needs to scale sustainably.</p>
+                <p>The leadership philosophy values long-term impact over short-term wins. Decisions are made with care, guided by clarity, curiosity, and a strong sense of responsibility to the brands and people involved. By staying closely connected to the work while maintaining a broad perspective, Vetra’s leadership ensures that every brand remains intentional, focused, and built for longevity.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="contact-hero">
+            <h1>Get In Touch</h1>
+            <p style="color: var(--warm-gray); font-size: 1.2rem; margin-top: 1rem;">Whether you're a founder, investor, or potential partner, we'd like to hear from you.</p>
+        </section>
+
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>Let's Start a Conversation</h2>
+                <p>We're always interested in meeting exceptional founders building exceptional companies. If you think we might be a fit, reach out.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <label>General Inquiries</label>
+                        <a href="mailto:hello@vetra.com">hello@vetra.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <label>Investment Opportunities</label>
+                        <a href="mailto:invest@vetra.com">invest@vetra.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <label>Press & Media</label>
+                        <a href="mailto:press@vetra.com">press@vetra.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <label>Careers</label>
+                        <a href="mailto:careers@vetra.com">careers@vetra.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" required placeholder="john@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Company (Optional)</label>
+                        <input type="text" placeholder="Your Company">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea required placeholder="Tell us about your business or inquiry..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Vetra Group</h3>
+                <p>A parent company building and scaling exceptional brands across industries. Operating with discipline, investing for the long term.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('about')">About</a></li>
+                    <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Insights</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Legal</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="mailto:hello@vetra.com">Email Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Vetra Group. All rights reserved. Building exceptional brands for the long term.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Update nav active state
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Update active nav link
+            const activeLink = document.querySelector(`.nav-menu a[onclick*="${pageName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message. We will get back to you soon!');
+            event.target.reset();
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
