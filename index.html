@@ -675,24 +675,6 @@
             color: var(--charcoal);
             cursor: pointer;
         }
-        /* Hidden by default on mobile */
-.nav-menu {
-  display: none;
-  flex-direction: column; /* vertical menu */
-  position: absolute;
-  top: 89px; /* adjust depending on navbar height */
-  right: 0;
-  background-color: white;
-  width: 100vw; /* adjust as needed */
-  padding: 1rem;
-  border: 1px solid #ccc;
-}
-
-/* Show when toggled */
-.nav-menu.show {
-  display: flex;
-}
-
         
 
         /* Responsive */
@@ -723,13 +705,13 @@
     <nav id="navbar">
         <div class="nav-container">
             <div class="logo" onclick="showPage('home')">Vetra</div>
-            <ul class="nav-menu" id="mobileMenu">
+            <ul class="nav-menu">
                 <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
                 <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
                 <li><a href="#" onclick="showPage('about')">About</a></li>
                 <li><button class="contact-btn" onclick="showPage('contact')">Contact</button></li>
             </ul>
-            <button id="mobileMenuBtn" class="mobile-menu-btn">☰</button>
+            <button class="mobile-menu-btn">☰</button>
         </div>
     </nav>
 
@@ -1051,13 +1033,6 @@
 
     <script>
         
-const menuBtn = document.getElementById('mobileMenuBtn');
-const mobileMenu = document.getElementById('mobileMenu');
-
-menuBtn.addEventListener('click', () => {
-  mobileMenu.classList.toggle('show');
-});
-
         
         // Navigation scroll effect
         window.addEventListener('scroll', function() {
